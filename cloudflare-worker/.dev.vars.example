@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local `npm run dev` (never commit .dev.vars)
+API_KEY=replace-with-mobile-api-key
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SECRET_KEY=replace-with-supabase-secret-key
