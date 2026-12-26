@@ -35,4 +35,14 @@ npm run build   # Build Worker bundle & source maps
    ```
    *(Or deploy first with `npm run deploy` and set individual secrets via `npx wrangler secret put <NAME> --name shadowing-practice-api`.)*
 
+## CI/CD with GitHub Actions
+
+The workflow at `../.github/workflows/deploy-cloudflare-worker.yml` automatically runs `npm run check`, `npm test`, `npm run build`, and `npx cf deploy` on every push to `develop` or `main` affecting `cloudflare-worker/**` (and supports manual runs via `workflow_dispatch`).
+
+Configure these repository secrets in GitHub (**Settings → Secrets and variables → Actions**):
+- `CLOUDFLARE_API_TOKEN` *(required)* — API token with **Edit Cloudflare Workers** permission.
+- `CLOUDFLARE_ACCOUNT_ID` *(optional if your token has access to a single account)* — Your Cloudflare Account ID.
+
+> Runtime Worker secrets (`API_KEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`) remain stored directly on Cloudflare and are preserved across CI deployments.
+
 > **Observability Note:** `cloudflare.config.ts` enables Workers Logs, Issues, and Traces (`headSamplingRate: 0.05`). Usage beyond your Cloudflare plan's included allowance may incur charges — see [Cloudflare Observability Pricing](https://developers.cloudflare.com/observability/pricing/).
