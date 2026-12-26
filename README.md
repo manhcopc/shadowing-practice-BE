@@ -398,3 +398,13 @@ $ npm test
 ```
      
  
+
+## Import Shadowing lessons into Supabase
+
+Run from `shadowing-backend/` with `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the backend environment. The target project needs the Shadowing tables, the public `lesson-audio` bucket, and the service-role-only function in [publish_lesson.sql](addons/supabase/publish_lesson.sql).
+
+```sh
+node addons/supabase/import-lessons.mjs
+```
+
+The command validates the local TTS catalog, checks each public audio object against its local WAV, then publishes one lesson at a time in a database transaction. Rerun the same command after an interruption. Stable object paths and lesson IDs keep the import from creating duplicates. If an existing audio object differs from the local WAV, the command stops and reports the filename.

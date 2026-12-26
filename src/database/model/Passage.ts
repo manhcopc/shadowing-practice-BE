@@ -2,20 +2,26 @@ export const PASSAGE_COLLECTION_NAME = 'passages';
 
 export type PassageLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
 
-export interface SentenceItem {
+interface AudioMetadata {
+  audio_url?: string;
+  duration_sec?: number;
+}
+
+export interface SentenceItem extends AudioMetadata {
   order: number;
   text: string;
   translation: string;
   word_count: number;
 }
 
-export default interface Passage {
+export default interface Passage extends AudioMetadata {
   id: string;
   topic_id: string;
   title: string;
   level: PassageLevel;
   default_wpm: number;
   description: string;
+  focus_skill?: string;
   sentences: SentenceItem[];
   total_words: number;
   is_published: boolean;
